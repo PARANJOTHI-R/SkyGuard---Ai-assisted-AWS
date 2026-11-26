@@ -1,0 +1,43 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (root or nested)
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables
+.env
+.env.local
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Generated / large CSV datasets (lossless .parquet files are tracked instead;
+# run `python skyguard/run_pipeline.py` to regenerate all pipeline CSVs locally)
+Tamilnadu_dataset/*.csv
+skyguard/data/raw/
+skyguard/data/normalized/*.csv
+skyguard/data/features/*.csv
+skyguard/data/physics/*.csv
+skyguard/data/statistical/*.csv
+skyguard/data/peer/*.csv
+skyguard/data/fusion/*.csv
+skyguard/data/health/*.csv

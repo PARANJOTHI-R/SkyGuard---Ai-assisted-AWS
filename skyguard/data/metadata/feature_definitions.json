@@ -1,0 +1,434 @@
+{
+  "_meta": {
+    "phase": 3,
+    "temporal_unit": "days",
+    "short_window_days": 7,
+    "long_window_days": 30,
+    "ewma_span_days": 14,
+    "uses_future_data": false,
+    "dew_point_formula": "Magnus (Alduchov & Eskridge 1996): a=17.625, b=243.04",
+    "min_std_for_zscore": 1e-06
+  },
+  "temperature_c_mean_7d": {
+    "source_fields": [
+      "temperature_c"
+    ],
+    "method": "rolling mean",
+    "window": "7 days",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "short-term temperature baseline"
+  },
+  "temperature_c_std_7d": {
+    "source_fields": [
+      "temperature_c"
+    ],
+    "method": "rolling std (ddof=1)",
+    "window": "7 days",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "short-term temperature variability; spike/freeze detection"
+  },
+  "temperature_c_min_7d": {
+    "source_fields": [
+      "temperature_c"
+    ],
+    "method": "rolling min",
+    "window": "7 days",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "short-term temperature floor"
+  },
+  "temperature_c_max_7d": {
+    "source_fields": [
+      "temperature_c"
+    ],
+    "method": "rolling max",
+    "window": "7 days",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "short-term temperature ceiling"
+  },
+  "temperature_c_mean_30d": {
+    "source_fields": [
+      "temperature_c"
+    ],
+    "method": "rolling mean",
+    "window": "30 days",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "long-term seasonal temperature baseline"
+  },
+  "temperature_c_std_30d": {
+    "source_fields": [
+      "temperature_c"
+    ],
+    "method": "rolling std (ddof=1)",
+    "window": "30 days",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "long-term temperature variability"
+  },
+  "pressure_hpa_mean_7d": {
+    "source_fields": [
+      "pressure_hpa"
+    ],
+    "method": "rolling mean",
+    "window": "7 days",
+    "units": "hPa",
+    "uses_future_data": false,
+    "purpose": "short-term pressure baseline"
+  },
+  "pressure_hpa_std_7d": {
+    "source_fields": [
+      "pressure_hpa"
+    ],
+    "method": "rolling std (ddof=1)",
+    "window": "7 days",
+    "units": "hPa",
+    "uses_future_data": false,
+    "purpose": "short-term pressure variability"
+  },
+  "pressure_hpa_min_7d": {
+    "source_fields": [
+      "pressure_hpa"
+    ],
+    "method": "rolling min",
+    "window": "7 days",
+    "units": "hPa",
+    "uses_future_data": false,
+    "purpose": "short-term pressure floor"
+  },
+  "pressure_hpa_max_7d": {
+    "source_fields": [
+      "pressure_hpa"
+    ],
+    "method": "rolling max",
+    "window": "7 days",
+    "units": "hPa",
+    "uses_future_data": false,
+    "purpose": "short-term pressure ceiling"
+  },
+  "pressure_hpa_mean_30d": {
+    "source_fields": [
+      "pressure_hpa"
+    ],
+    "method": "rolling mean",
+    "window": "30 days",
+    "units": "hPa",
+    "uses_future_data": false,
+    "purpose": "long-term pressure baseline"
+  },
+  "pressure_hpa_std_30d": {
+    "source_fields": [
+      "pressure_hpa"
+    ],
+    "method": "rolling std (ddof=1)",
+    "window": "30 days",
+    "units": "hPa",
+    "uses_future_data": false,
+    "purpose": "long-term pressure variability"
+  },
+  "humidity_pct_mean_7d": {
+    "source_fields": [
+      "humidity_pct"
+    ],
+    "method": "rolling mean",
+    "window": "7 days",
+    "units": "%",
+    "uses_future_data": false,
+    "purpose": "short-term humidity baseline"
+  },
+  "humidity_pct_std_7d": {
+    "source_fields": [
+      "humidity_pct"
+    ],
+    "method": "rolling std (ddof=1)",
+    "window": "7 days",
+    "units": "%",
+    "uses_future_data": false,
+    "purpose": "short-term humidity variability"
+  },
+  "humidity_pct_min_7d": {
+    "source_fields": [
+      "humidity_pct"
+    ],
+    "method": "rolling min",
+    "window": "7 days",
+    "units": "%",
+    "uses_future_data": false,
+    "purpose": "short-term humidity floor"
+  },
+  "humidity_pct_max_7d": {
+    "source_fields": [
+      "humidity_pct"
+    ],
+    "method": "rolling max",
+    "window": "7 days",
+    "units": "%",
+    "uses_future_data": false,
+    "purpose": "short-term humidity ceiling"
+  },
+  "humidity_pct_mean_30d": {
+    "source_fields": [
+      "humidity_pct"
+    ],
+    "method": "rolling mean",
+    "window": "30 days",
+    "units": "%",
+    "uses_future_data": false,
+    "purpose": "long-term humidity baseline"
+  },
+  "humidity_pct_std_30d": {
+    "source_fields": [
+      "humidity_pct"
+    ],
+    "method": "rolling std (ddof=1)",
+    "window": "30 days",
+    "units": "%",
+    "uses_future_data": false,
+    "purpose": "long-term humidity variability"
+  },
+  "temperature_ewma_14d": {
+    "source_fields": [
+      "temperature_c"
+    ],
+    "method": "EWMA span=14 adjust=False",
+    "window": "14 days",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "adaptive temperature baseline that down-weights older observations"
+  },
+  "pressure_ewma_14d": {
+    "source_fields": [
+      "pressure_hpa"
+    ],
+    "method": "EWMA span=14 adjust=False",
+    "window": "14 days",
+    "units": "hPa",
+    "uses_future_data": false,
+    "purpose": "adaptive pressure baseline"
+  },
+  "humidity_ewma_14d": {
+    "source_fields": [
+      "humidity_pct"
+    ],
+    "method": "EWMA span=14 adjust=False",
+    "window": "14 days",
+    "units": "%",
+    "uses_future_data": false,
+    "purpose": "adaptive humidity baseline"
+  },
+  "elapsed_days": {
+    "source_fields": [
+      "timestamp"
+    ],
+    "method": "timestamp.diff().dt.days",
+    "units": "days",
+    "uses_future_data": false,
+    "purpose": "actual time elapsed since previous observation"
+  },
+  "days_since_previous_observation": {
+    "source_fields": [
+      "timestamp"
+    ],
+    "method": "alias of elapsed_days",
+    "units": "days",
+    "uses_future_data": false,
+    "purpose": "gap-detection support"
+  },
+  "observation_gap_flag": {
+    "source_fields": [
+      "timestamp"
+    ],
+    "method": "elapsed_days > 1",
+    "units": "binary (0/1)",
+    "uses_future_data": false,
+    "purpose": "flag observations where preceding dates are missing"
+  },
+  "temperature_change_abs": {
+    "source_fields": [
+      "temperature_c"
+    ],
+    "method": "abs(diff())",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "frozen-sensor preparation; magnitude of change"
+  },
+  "pressure_change_abs": {
+    "source_fields": [
+      "pressure_hpa"
+    ],
+    "method": "abs(diff())",
+    "units": "hPa",
+    "uses_future_data": false,
+    "purpose": "frozen-sensor preparation"
+  },
+  "humidity_change_abs": {
+    "source_fields": [
+      "humidity_pct"
+    ],
+    "method": "abs(diff())",
+    "units": "%",
+    "uses_future_data": false,
+    "purpose": "frozen-sensor preparation"
+  },
+  "temperature_rate_per_day": {
+    "source_fields": [
+      "temperature_c",
+      "timestamp"
+    ],
+    "method": "diff(temperature_c) / elapsed_days",
+    "units": "C/day",
+    "uses_future_data": false,
+    "purpose": "detect unusually rapid temperature changes; respects actual elapsed time"
+  },
+  "pressure_rate_per_day": {
+    "source_fields": [
+      "pressure_hpa",
+      "timestamp"
+    ],
+    "method": "diff(pressure_hpa) / elapsed_days",
+    "units": "hPa/day",
+    "uses_future_data": false,
+    "purpose": "detect unusually rapid pressure changes"
+  },
+  "humidity_rate_per_day": {
+    "source_fields": [
+      "humidity_pct",
+      "timestamp"
+    ],
+    "method": "diff(humidity_pct) / elapsed_days",
+    "units": "%/day",
+    "uses_future_data": false,
+    "purpose": "detect unusually rapid humidity changes"
+  },
+  "dew_point_c": {
+    "source_fields": [
+      "temperature_c",
+      "humidity_pct"
+    ],
+    "method": "Magnus formula a=17.625 b=243.04",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "physical consistency check: dew_point must not exceed temperature"
+  },
+  "dew_point_depression_c": {
+    "source_fields": [
+      "temperature_c",
+      "dew_point_c"
+    ],
+    "method": "temperature_c - dew_point_c",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "large depression = dry; near-zero = saturated"
+  },
+  "day_of_year": {
+    "source_fields": [
+      "timestamp"
+    ],
+    "method": "dt.dayofyear",
+    "units": "integer 1-366",
+    "uses_future_data": false,
+    "purpose": "seasonal position"
+  },
+  "month": {
+    "source_fields": [
+      "timestamp"
+    ],
+    "method": "dt.month",
+    "units": "integer 1-12",
+    "uses_future_data": false,
+    "purpose": "seasonal grouping"
+  },
+  "day_of_week": {
+    "source_fields": [
+      "timestamp"
+    ],
+    "method": "dt.dayofweek (Mon=0)",
+    "units": "integer 0-6",
+    "uses_future_data": false,
+    "purpose": "weekly cycle"
+  },
+  "day_of_year_sin": {
+    "source_fields": [
+      "day_of_year"
+    ],
+    "method": "sin(2*pi*doy/365.25)",
+    "units": "[-1, 1]",
+    "uses_future_data": false,
+    "purpose": "cyclic seasonal encoding (sin component)"
+  },
+  "day_of_year_cos": {
+    "source_fields": [
+      "day_of_year"
+    ],
+    "method": "cos(2*pi*doy/365.25)",
+    "units": "[-1, 1]",
+    "uses_future_data": false,
+    "purpose": "cyclic seasonal encoding (cos component)"
+  },
+  "temperature_residual_7d": {
+    "source_fields": [
+      "temperature_c",
+      "temperature_c_mean_7d"
+    ],
+    "method": "temperature_c - rolling_mean_7d",
+    "units": "C",
+    "uses_future_data": false,
+    "purpose": "deviation from short-term temperature norm"
+  },
+  "pressure_residual_7d": {
+    "source_fields": [
+      "pressure_hpa",
+      "pressure_hpa_mean_7d"
+    ],
+    "method": "pressure_hpa - rolling_mean_7d",
+    "units": "hPa",
+    "uses_future_data": false,
+    "purpose": "deviation from short-term pressure norm"
+  },
+  "humidity_residual_7d": {
+    "source_fields": [
+      "humidity_pct",
+      "humidity_pct_mean_7d"
+    ],
+    "method": "humidity_pct - rolling_mean_7d",
+    "units": "%",
+    "uses_future_data": false,
+    "purpose": "deviation from short-term humidity norm"
+  },
+  "temperature_zscore": {
+    "source_fields": [
+      "temperature_c",
+      "temperature_c_mean_30d",
+      "temperature_c_std_30d"
+    ],
+    "method": "(value - 30d_mean) / 30d_std; NaN if std < 1e-6",
+    "units": "dimensionless",
+    "uses_future_data": false,
+    "purpose": "adaptive statistical anomaly score for temperature"
+  },
+  "pressure_zscore": {
+    "source_fields": [
+      "pressure_hpa",
+      "pressure_hpa_mean_30d",
+      "pressure_hpa_std_30d"
+    ],
+    "method": "(value - 30d_mean) / 30d_std; NaN if std < 1e-6",
+    "units": "dimensionless",
+    "uses_future_data": false,
+    "purpose": "adaptive statistical anomaly score for pressure"
+  },
+  "humidity_zscore": {
+    "source_fields": [
+      "humidity_pct",
+      "humidity_pct_mean_30d",
+      "humidity_pct_std_30d"
+    ],
+    "method": "(value - 30d_mean) / 30d_std; NaN if std < 1e-6",
+    "units": "dimensionless",
+    "uses_future_data": false,
+    "purpose": "adaptive statistical anomaly score for humidity"
+  }
+}

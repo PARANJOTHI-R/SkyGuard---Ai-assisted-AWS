@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu Weather</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <div>
+                <p class="eyebrow">REAL-TIME WEATHER PROJECT</p>
+                <h1>Tamil Nadu Weather</h1>
+                <p class="subtitle">
+                    Near-real-time current conditions and 24-hour forecast
+                </p>
+            </div>
+
+            <select id="citySelect">
+                <option value="tiruppur">Tiruppur</option>
+                <option value="coimbatore">Coimbatore</option>
+                <option value="chennai">Chennai</option>
+                <option value="madurai">Madurai</option>
+                <option value="salem">Salem</option>
+                <option value="erode">Erode</option>
+                <option value="trichy">Tiruchirappalli</option>
+                <option value="tirunelveli">Tirunelveli</option>
+                <option value="thoothukudi">Thoothukudi</option>
+            </select>
+        </header>
+
+        <div class="mode-toggle">
+            <button id="modeLiveBtn" class="active">Live Monitoring</button>
+            <button id="modeSkyGuardBtn">SkyGuard Analysis</button>
+        </div>
+
+        <section id="status" class="status">Loading weather...</section>
+        
+        <section id="currentCard" class="card current-card hidden">
+            <div>
+                <span class="label" id="currentLabel">Current weather</span>
+                <h2 id="cityName">--</h2>
+                <div class="temperature">
+                    <span id="temperature">--</span><span>°C</span>
+                </div>
+                <p id="condition">--</p>
+            </div>
+
+            <div class="metrics">
+                <div><span>Feels like</span><strong id="feelsLike">--</strong></div>
+                <div><span>Humidity</span><strong id="humidity">--</strong></div>
+                <div><span>Rain</span><strong id="rain">--</strong></div>
+                <div><span>Precipitation</span><strong id="precipitation">--</strong></div>
+                <div><span>Wind</span><strong id="wind">--</strong></div>
+                <div><span>Pressure</span><strong id="pressure">--</strong></div>
+            </div>
+        </section>
+
+        <!-- SKYGUARD DASHBOARD -->
+        <div id="skyguardDashboard" class="hidden">
+            <div class="sg-header">
+                <h2>SkyGuard AI Analysis</h2>
+                <p class="subtitle">Intelligent Anomaly Detection for Weather Monitoring Stations</p>
+                
+                <div class="sg-data-source">
+                    <span class="label">DATA SOURCE</span>
+                    <div class="sg-radio-group">
+                        <label>
+                            <input type="radio" name="sgSource" value="live" checked>
+                            Live Observation
+                        </label>
+                        <label>
+                            <input type="radio" name="sgSource" value="historical">
+                            Historical Demo
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="demoControls" class="hidden demo-controls">
+                <span class="label">Representative Historical Cases:</span>
+                <select id="demoCaseSelect">
+                    <option value="">-- Select a predefined case --</option>
+                </select>
+                <span class="demo-date-label">Date: <strong id="demoDateDisplay">--</strong></span>
+            </div>
+
+            <!-- Main Decision Card -->
+            <section class="card sg-decision-card">
+                <div class="sg-decision-header">
+                    <div>
+                        <span class="label">SKYGUARD DECISION</span>
+                        <h2 id="sgDecisionStatus" class="sg-status-normal">NORMAL</h2>
+                    </div>
+                    <div class="sg-confidence">
+                        <span>Decision Strength</span>
+                        <strong id="sgConfidence">--</strong>
+                        <div style="font-size: 10px; color: #64748b; margin-top: 4px;">Reflects available detection evidence; it is not a calibrated probability.</div>
+                        <div style="font-size: 10px; color: #64748b; margin-top: 4px;">Baseline: <span id="sgBaselineType" style="font-weight: 600;">--</span></div>
+                    </div>
+                </div>
+                <div class="sg-root-cause">
+                    <strong>Root Cause:</strong> <span id="sgRootCause">--</span>
+                </div>
+                <p id="sgDecisionExplanation" class="sg-explanation">--</p>
+                
+                <div id="sgRegionalCallout" class="hidden sg-regional-callout">
+                    <p><strong>Note:</strong> Nearby stations corroborate the unusual observation, so this event is treated as a regional weather condition rather than an isolated station fault. Station trust is therefore not unnecessarily penalized.</p>
+                </div>
+                
+                <div class="sg-evidence-summary">
+                    <strong>WHY?</strong>
+                    <ul id="sgEvidenceList"></ul>
+                </div>
+            </section>
+
+            <!-- Detector Cards -->
+            <div class="sg-detectors">
+                <div class="card sg-detector-card">
+                    <span class="label">PHYSICAL POSSIBILITY</span>
+                    <strong id="sgPhysicsStatus" class="sg-status-text">--</strong>
+                    <ul class="sg-detector-evidence" id="sgPhysicsEvidence"></ul>
+                </div>
+                <div class="card sg-detector-card">
+                    <span class="label">STATISTICAL HISTORY</span>
+                    <strong id="sgStatStatus" class="sg-status-text">--</strong>
+                    <ul class="sg-detector-evidence" id="sgStatEvidence"></ul>
+                </div>
+                <div class="card sg-detector-card">
+                    <span class="label">PEER CONSENSUS</span>
+                    <strong id="sgPeerStatus" class="sg-status-text">--</strong>
+                    <ul class="sg-detector-evidence" id="sgPeerEvidence"></ul>
+                </div>
+            </div>
+
+            <!-- Station Trust & Trend -->
+            <div class="sg-trust-container">
+                <section class="card sg-trust-card">
+                    <span class="label">STATION TRUST SCORE</span>
+                    <div class="sg-score-display">
+                        <span class="sg-score-number" id="sgTrustScore">--</span>
+                        <span class="sg-score-max" id="sgTrustMax">/ 100</span>
+                    </div>
+                    <strong id="sgTrustStatus" class="sg-status-text">--</strong>
+                    <p id="sgTrustExplanation" class="sg-explanation">--</p>
+                    
+                    <div class="sg-trust-stats">
+                        <div><span>Recent Anomalies</span><strong id="sgRecentAnomalies">0</strong></div>
+                        <div><span>Recent Watches</span><strong id="sgRecentWatches">0</strong></div>
+                        <div><span>Consecutive Issues</span><strong id="sgConsecutiveAnomalies">0</strong></div>
+                    </div>
+                </section>
+                
+                <section class="card sg-trend-card">
+                    <span class="label">STATION HEALTH HISTORY (30 DAYS)</span>
+                    <div id="sgHealthHistorySubtitle" style="font-size: 10px; color: #64748b; margin-bottom: 8px; margin-top: 2px;">Trailing 30 days up to the selected observation date.</div>
+                    <div class="sg-chart-container">
+                        <svg id="sgHealthChart" width="100%" height="150" preserveAspectRatio="none"></svg>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Recent Events Table -->
+            <section class="card">
+                <span class="label">RECENT EVENTS</span>
+                <div class="sg-table-container">
+                    <table class="sg-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Root Cause</th>
+                                <th>Health</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sgHistoryTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Architecture & Validation -->
+            <div class="sg-info-container">
+                <section class="card sg-info-card" id="pipelineLive">
+                    <span class="label">SYSTEM PIPELINE</span>
+                    <div class="sg-pipeline-inputs">
+                        <div class="sg-pipeline-input">Live Observation ──────┐</div>
+                        <div class="sg-pipeline-input">Historical Baseline ───┘</div>
+                    </div>
+                    <div class="sg-pipeline">
+                        <span>PHYSICAL POSSIBILITY</span> &rarr;
+                        <span>STATION HISTORICAL BEHAVIOUR</span> &rarr;
+                        <span>LIVE PEER CONSENSUS</span> &rarr;
+                        <strong>LIVE SKYGUARD DECISION</strong> &rarr;
+                        <span>ROOT CAUSE / EVIDENCE</span>
+                    </div>
+                    <div style="font-size: 11px; color: #64748b; margin-top: 10px;">Live pipeline fetches batched Open-Meteo current data for geographic Phase 6 peers.</div>
+                </section>
+
+                <section class="card sg-info-card hidden" id="pipelineHistorical">
+                    <span class="label">SYSTEM PIPELINE</span>
+                    <div class="sg-pipeline-inputs">
+                        <div class="sg-pipeline-input">Historical Observation ──────┐</div>
+                        <div class="sg-pipeline-input">Historical Baseline ─────────┘</div>
+                    </div>
+                    <div class="sg-pipeline">
+                        <span>PHYSICAL POSSIBILITY</span> &rarr;
+                        <span>STATISTICAL HISTORY</span> &rarr;
+                        <span>PEER CONSENSUS</span> &rarr;
+                        <strong>SKYGUARD DECISION</strong> &rarr;
+                        <span>ROOT CAUSE</span> &rarr;
+                        <span>STATION TRUST</span>
+                    </div>
+                </section>
+                
+                <section class="card sg-info-card">
+                    <span class="label">HISTORICAL DATASET</span>
+                    <div class="sg-validation-grid">
+                        <div><strong>1.38M+</strong><span>Observations</span></div>
+                        <div><strong>2,100</strong><span>Locations</span></div>
+                        <div><strong>1.29M</strong><span>Normal after fusion</span></div>
+                        <div><strong>86k</strong><span>Watch</span></div>
+                        <div><strong>430</strong><span>Anomalous</span></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- HOURLY FORECAST (Live Mode Only) -->
+        <section id="hourlyCard" class="card">
+            <div class="section-heading">
+                <div>
+                    <span class="label">NEXT 24 HOURS</span>
+                    <h2>Hourly forecast</h2>
+                </div>
+                <button id="refreshBtn">Refresh now</button>
+            </div>
+
+            <div id="hourly" class="hourly"></div>
+        </section>
+
+        <footer>
+            <div id="footerLive" class="footer-source">
+                Current data source: Open-Meteo<br>
+                Mode: Near-real-time observation
+            </div>
+            <div id="footerHistorical" class="footer-source hidden">
+                Historical data source: Tamil Nadu 2023/2024 historical gridded dataset<br>
+                Mode: Historical SkyGuard demonstration
+            </div>
+            <p id="updated">Last fetched: --</p>
+        </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

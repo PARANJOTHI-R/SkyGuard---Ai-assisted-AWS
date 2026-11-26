@@ -1,0 +1,50 @@
+{
+  "methodology": "Daily Spatial Median/MAD Consensus",
+  "rules": {
+    "spatial_graph": {
+      "radius_km": 20.0,
+      "earth_radius_km": 6371.0,
+      "rationale": "20.0km reliably captures the ~8 surrounding cells on a 0.12 degree grid (approx 13km spacing)."
+    },
+    "peer_baseline": {
+      "min_valid_peers": 3,
+      "mad_scale_factor": 1.4826,
+      "epsilon": 0.1,
+      "rationale": "At least 3 valid peer observations are required to form a spatial median/MAD baseline. MAD is used to resist broken peers."
+    },
+    "scoring": {
+      "peer_z_max": 4.0,
+      "score_threshold_anomalous": 0.2,
+      "rationale": "Z_max=4.0 means an observation deviating by more than 4 scaled MAD units from its spatial peers receives score 0.0. Scores below 0.2 are anomalous."
+    }
+  },
+  "graph_statistics": {
+    "total_stations": 2100,
+    "min_neighbors": 3,
+    "max_neighbors": 8,
+    "median_neighbors": 8.0,
+    "mean_neighbors": 7.739047619047619,
+    "zero_neighbor_stations": 0,
+    "distribution": {
+      "3": 4,
+      "5": 176,
+      "8": 1920
+    }
+  },
+  "results": {
+    "2023": {
+      "total": 615300,
+      "normal": 611718,
+      "anomalous": 3582,
+      "insufficient_peers": 0,
+      "false_positive_rate": 0.005821550463188689
+    },
+    "2024": {
+      "total": 768600,
+      "normal": 763785,
+      "anomalous": 4815,
+      "insufficient_peers": 0,
+      "false_positive_rate": 0.00626463700234192
+    }
+  }
+}

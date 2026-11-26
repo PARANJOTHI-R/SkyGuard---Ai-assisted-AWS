@@ -1,0 +1,55 @@
+{
+  "methodology": "Strict chronological tracking with decay, persistence multipliers, and recovery.",
+  "rules": {
+    "model": {
+      "initial_health": 100.0,
+      "max_health": 100.0,
+      "min_health": 0.0,
+      "health_window_days": 14,
+      "recovery_rate_per_normal_day": 7.5,
+      "rationale": "Score is bounded 0-100. A normal observation recovers 7.5 points, meaning it takes ~14 consecutive normal days to fully recover from 0 to 100."
+    },
+    "penalties": {
+      "PHYSICAL_IMPOSSIBILITY": 20.0,
+      "MULTI_LAYER_ANOMALY": 15.0,
+      "STATISTICAL_DEVIATION": 10.0,
+      "SPATIAL_INCONSISTENCY": 10.0,
+      "REGIONAL_WEATHER_EVENT": 0.0,
+      "NORMAL": 0.0,
+      "WATCH_STATUS": 2.0,
+      "INSUFFICIENT_EVIDENCE": 0.0
+    },
+    "persistence": {
+      "consecutive_multiplier_step": 0.2,
+      "recent_anomaly_multiplier_step": 0.1,
+      "rationale": "If anomalies occur consecutively, the penalty increases by 20% each time. Every anomaly in the trailing 14-day window adds a 10% multiplier to new penalties."
+    },
+    "thresholds": {
+      "HEALTHY_MIN": 80.0,
+      "DEGRADED_MIN": 40.0,
+      "UNTRUSTED_MAX": 39.99
+    }
+  },
+  "results": {
+    "2023": {
+      "rows_processed": 615300,
+      "station_count": 2100,
+      "regional_events": 4296
+    },
+    "2024": {
+      "rows_processed": 768600,
+      "station_count": 2100,
+      "regional_events": 3646
+    },
+    "overall": {
+      "mean_health": 99.82051015246766,
+      "median_health": 100.0,
+      "min_health": 0.0,
+      "max_health": 100.0,
+      "persistent_degradation_total_instances": 38,
+      "end_of_2024_status_distribution": {
+        "HEALTHY": 2100
+      }
+    }
+  }
+}

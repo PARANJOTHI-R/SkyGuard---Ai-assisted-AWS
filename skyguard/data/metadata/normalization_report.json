@@ -1,0 +1,328 @@
+{
+  "normalization_schema_version": "1.0",
+  "data_source_honesty": "This dataset is daily gridded NWP/reanalysis output for Tamil Nadu. It is NOT direct AWS sensor telemetry. Grid points are monitoring locations, not physical hardware stations. All values are model-derived and fully imputed by the source process.",
+  "elevation_note": "elevation_m is inferred from the hypsometric formula using PRES_sfc and PRMSL_msl. It is NOT measured station elevation. elevation_source=inferred_from_pressure.",
+  "pressure_choice": "PRMSL_msl (mean sea-level pressure) chosen as canonical pressure_hpa. PRES_sfc retained only for elevation inference and is not part of the canonical schema.",
+  "input_files": [
+    "d:\\Development\\Eureka\\Tamilnadu_dataset\\Weather_Final_data_2023_imputed.csv",
+    "d:\\Development\\Eureka\\Tamilnadu_dataset\\Weather_Final_data_2024_imputed.csv"
+  ],
+  "output_files": [
+    "D:\\Development\\Eureka\\skyguard\\data\\normalized\\tamilnadu_2023_normalized.csv",
+    "D:\\Development\\Eureka\\skyguard\\data\\normalized\\tamilnadu_2024_normalized.csv"
+  ],
+  "input_row_counts": {
+    "2023": 615300,
+    "2024": 768600
+  },
+  "output_row_counts": {
+    "2023": 615300,
+    "2024": 768600
+  },
+  "duplicate_count": {
+    "2023": 0,
+    "2024": 0
+  },
+  "null_count": {
+    "2023": {
+      "timestamp": 0,
+      "station_id": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "elevation_m": 0,
+      "temperature_c": 0,
+      "pressure_hpa": 0,
+      "humidity_pct": 0,
+      "city": 0,
+      "district": 0,
+      "source": 0
+    },
+    "2024": {
+      "timestamp": 0,
+      "station_id": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "elevation_m": 0,
+      "temperature_c": 0,
+      "pressure_hpa": 0,
+      "humidity_pct": 0,
+      "city": 0,
+      "district": 0,
+      "source": 0
+    }
+  },
+  "timestamp_range": {
+    "2023": {
+      "min": "2023-01-01",
+      "max": "2024-01-01"
+    },
+    "2024": {
+      "min": "2024-01-01",
+      "max": "2024-12-31"
+    }
+  },
+  "unique_dates": {
+    "2023": 293,
+    "2024": 366
+  },
+  "expected_dates": {
+    "2023": 366,
+    "2024": 366
+  },
+  "date_gaps": {
+    "2023": {
+      "count": 73,
+      "dates": [
+        "2023-02-03",
+        "2023-02-04",
+        "2023-02-05",
+        "2023-02-06",
+        "2023-02-07",
+        "2023-02-08",
+        "2023-02-09",
+        "2023-02-10",
+        "2023-02-11",
+        "2023-02-12",
+        "2023-02-13",
+        "2023-02-14",
+        "2023-02-15",
+        "2023-02-16",
+        "2023-02-17",
+        "2023-02-18",
+        "2023-02-19",
+        "2023-02-26",
+        "2023-02-27",
+        "2023-02-28",
+        "2023-03-01",
+        "2023-03-02",
+        "2023-03-03",
+        "2023-03-04",
+        "2023-03-05",
+        "2023-03-06",
+        "2023-03-07",
+        "2023-03-08",
+        "2023-03-09",
+        "2023-03-10",
+        "2023-03-11",
+        "2023-03-12",
+        "2023-03-13",
+        "2023-03-14",
+        "2023-03-15",
+        "2023-03-16",
+        "2023-03-17",
+        "2023-03-18",
+        "2023-03-19",
+        "2023-03-20",
+        "2023-03-25",
+        "2023-03-26",
+        "2023-03-27",
+        "2023-03-28",
+        "2023-03-29",
+        "2023-03-30",
+        "2023-03-31",
+        "2023-04-01",
+        "2023-04-02",
+        "2023-04-03",
+        "2023-04-04",
+        "2023-04-05",
+        "2023-04-06",
+        "2023-04-07",
+        "2023-04-08",
+        "2023-04-09",
+        "2023-04-10",
+        "2023-04-11",
+        "2023-04-12",
+        "2023-04-13",
+        "2023-04-14",
+        "2023-04-15",
+        "2023-04-16",
+        "2023-04-17",
+        "2023-04-18",
+        "2023-04-19",
+        "2023-04-20",
+        "2023-11-17",
+        "2023-11-18",
+        "2023-11-19",
+        "2023-11-20",
+        "2023-11-21",
+        "2023-11-22"
+      ]
+    },
+    "2024": {
+      "count": 0,
+      "dates": []
+    }
+  },
+  "unique_locations": 2100,
+  "latitude_range": [
+    8.04,
+    13.92
+  ],
+  "longitude_range": [
+    76.08,
+    81.0
+  ],
+  "temperature_range": {
+    "2023_celsius": [
+      13.4139,
+      35.9911
+    ],
+    "2024_celsius": [
+      14.7728,
+      37.4918
+    ]
+  },
+  "pressure_range_hpa": {
+    "2023": [
+      996.9162,
+      1016.9007
+    ],
+    "2024": [
+      995.6787,
+      1017.1855
+    ]
+  },
+  "humidity_range_pct": {
+    "2023": [
+      28.39,
+      99.1634
+    ],
+    "2024": [
+      19.2957,
+      98.4696
+    ]
+  },
+  "elevation_range_m": {
+    "2023": [
+      0.0,
+      1559.7
+    ],
+    "2024": [
+      0.0,
+      1554.4
+    ]
+  },
+  "validation_results": [
+    {
+      "label": "2023",
+      "rows": 50000,
+      "warnings": [],
+      "errors": [],
+      "null_counts": {
+        "timestamp": 0,
+        "station_id": 0,
+        "latitude": 0,
+        "longitude": 0,
+        "elevation_m": 0,
+        "temperature_c": 0,
+        "pressure_hpa": 0,
+        "humidity_pct": 0,
+        "city": 0,
+        "district": 0,
+        "source": 0
+      },
+      "ranges": {
+        "temperature_c": [
+          21.914,
+          32.606
+        ],
+        "pressure_hpa": [
+          1005.325,
+          1014.788
+        ],
+        "humidity_pct": [
+          44.954,
+          96.806
+        ],
+        "elevation_m": [
+          0.0,
+          362.9
+        ],
+        "latitude": [
+          8.039999,
+          8.519999
+        ],
+        "longitude": [
+          76.08,
+          81.0
+        ]
+      },
+      "full_duplicate_station_ts": 0
+    },
+    {
+      "label": "2024",
+      "rows": 50000,
+      "warnings": [],
+      "errors": [],
+      "null_counts": {
+        "timestamp": 0,
+        "station_id": 0,
+        "latitude": 0,
+        "longitude": 0,
+        "elevation_m": 0,
+        "temperature_c": 0,
+        "pressure_hpa": 0,
+        "humidity_pct": 0,
+        "city": 0,
+        "district": 0,
+        "source": 0
+      },
+      "ranges": {
+        "temperature_c": [
+          22.62,
+          33.008
+        ],
+        "pressure_hpa": [
+          1003.133,
+          1015.352
+        ],
+        "humidity_pct": [
+          56.382,
+          97.369
+        ],
+        "elevation_m": [
+          0.0,
+          268.3
+        ],
+        "latitude": [
+          8.039999,
+          8.399999
+        ],
+        "longitude": [
+          76.08,
+          81.0
+        ]
+      },
+      "full_duplicate_station_ts": 0
+    }
+  ],
+  "excluded_columns": {
+    "RainTomorrow": "future label \u2014 temporal leakage risk",
+    "TSOIL_L1": "all-zero in audit; unreliable",
+    "TSOIL_L2": "all-zero in audit; unreliable",
+    "CISOILM_L1": "soil moisture \u2014 not in canonical schema",
+    "CISOILM_L2": "soil moisture \u2014 not in canonical schema",
+    "State": "constant across dataset; not informative",
+    "Country": "constant across dataset; not informative",
+    "Pincode": "administrative code; not informative for anomaly detection",
+    "TMP_sfc": "2m air temperature (TMP_2m) used instead",
+    "VIS_2m": "retained as optional context only",
+    "UGRD_50m": "50m wind \u2014 not required for core detection",
+    "VGRD_50m": "50m wind \u2014 not required for core detection",
+    "CWP_sfc": "cloud water path \u2014 not in core schema",
+    "EVARSS_sfc": "evaporation \u2014 not in core schema",
+    "HCDC_atmc": "high-cloud cover \u2014 not in core schema",
+    "LSWP_sfc": "land/sea wind parameter \u2014 not in core schema",
+    "LCDC_atmc": "low-cloud cover \u2014 not in core schema",
+    "MCDC_atmc": "mid-cloud cover \u2014 not in core schema",
+    "TCDCRO_atmc": "total cloud cover \u2014 not in core schema",
+    "VLCDC_atmc": "very-low cloud cover \u2014 not in core schema"
+  },
+  "warnings": [],
+  "errors": [],
+  "location_comparison": {
+    "in_both_years": 2100,
+    "only_in_2023": 0,
+    "only_in_2024": 0
+  }
+}

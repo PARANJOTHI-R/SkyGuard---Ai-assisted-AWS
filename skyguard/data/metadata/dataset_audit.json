@@ -1,0 +1,121 @@
+{
+  "audit_performed": "2026-09-11",
+  "files_audited": [
+    {
+      "name": "Weather_Final_data_2023_imputed.csv",
+      "size_mb": 197.95,
+      "rows": 615300,
+      "cols": 35
+    },
+    {
+      "name": "Weather_Final_data_2024_imputed.csv",
+      "size_mb": 243.51,
+      "rows": 768600,
+      "cols": 35
+    }
+  ],
+  "data_source_type": "daily_gridded_nwp_reanalysis_imputed",
+  "data_source_honesty": "NOT direct AWS telemetry. Uniform 0.12 degree grid, zero nulls after imputation, daily resolution, GRIB-style variable names all indicate model/reanalysis origin.",
+  "temporal_resolution": "daily (1 observation per grid point per day)",
+  "spatial_grid": {
+    "points": 2100,
+    "step_degrees": 0.12,
+    "approx_spacing_km": 13.3,
+    "lat_range": [
+      8.04,
+      13.92
+    ],
+    "lon_range": [
+      76.08,
+      81.0
+    ]
+  },
+  "unit_conversions_required": {
+    "TMP_2m": "Kelvin \u2192 Celsius: subtract 273.15",
+    "PRMSL_msl": "Pascals \u2192 hPa: divide by 100",
+    "RH_2m": "already percent; no conversion needed"
+  },
+  "leakage_columns_permanently_excluded": [
+    "RainTomorrow"
+  ],
+  "unreliable_columns_excluded": [
+    "TSOIL_L1",
+    "TSOIL_L2"
+  ],
+  "2023_date_gaps": [
+    "2023-02-03",
+    "2023-02-04",
+    "2023-02-05",
+    "2023-02-06",
+    "2023-02-07",
+    "2023-02-08",
+    "2023-02-09",
+    "2023-02-10",
+    "2023-02-11",
+    "2023-02-12",
+    "2023-02-13",
+    "2023-02-14",
+    "2023-02-15",
+    "2023-02-16",
+    "2023-02-17",
+    "2023-02-18",
+    "2023-02-19",
+    "2023-02-26",
+    "2023-02-27",
+    "2023-02-28",
+    "2023-03-01",
+    "2023-03-02",
+    "2023-03-03",
+    "2023-03-04",
+    "2023-03-05",
+    "2023-03-06",
+    "2023-03-07",
+    "2023-03-08",
+    "2023-03-09",
+    "2023-03-10",
+    "2023-03-11",
+    "2023-03-12",
+    "2023-03-13",
+    "2023-03-14",
+    "2023-03-15",
+    "2023-03-16",
+    "2023-03-17",
+    "2023-03-18",
+    "2023-03-19",
+    "2023-03-20",
+    "2023-03-25",
+    "2023-03-26",
+    "2023-03-27",
+    "2023-03-28",
+    "2023-03-29",
+    "2023-03-30",
+    "2023-03-31",
+    "2023-04-01",
+    "2023-04-02",
+    "2023-04-03",
+    "2023-04-04",
+    "2023-04-05",
+    "2023-04-06",
+    "2023-04-07",
+    "2023-04-08",
+    "2023-04-09",
+    "2023-04-10",
+    "2023-04-11",
+    "2023-04-12",
+    "2023-04-13",
+    "2023-04-14",
+    "2023-04-15",
+    "2023-04-16",
+    "2023-04-17",
+    "2023-04-18",
+    "2023-04-19",
+    "2023-04-20",
+    "2023-11-17",
+    "2023-11-18",
+    "2023-11-19",
+    "2023-11-20",
+    "2023-11-21",
+    "2023-11-22"
+  ],
+  "elevation": "inferred from hypsometric formula; not measured"
+}

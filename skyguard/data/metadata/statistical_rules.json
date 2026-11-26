@@ -1,0 +1,53 @@
+{
+  "methodology": "Leakage-free prior-window chronological baseline",
+  "rules": {
+    "z_score": {
+      "z_max": 6.0,
+      "rationale": "Values beyond 6 std devs from the prior 30-day mean are highly anomalous. The score scales linearly from 1.0 (z=0) to 0.0 (z>=6)."
+    },
+    "rate_of_change_max_per_day": {
+      "temperature_c": 15.0,
+      "pressure_hpa": 25.0,
+      "humidity_pct": 60.0,
+      "rationale": "Physical but extreme shifts. A 15C daily shift or 25hPa shift is an extreme statistical outlier in Tamil Nadu."
+    },
+    "frozen_sensor": {
+      "consecutive_days_threshold": 5,
+      "rationale": "If a daily observation remains exactly identical to floating-point precision for 5 consecutive observations, the sensor is likely frozen or repeating a cache."
+    },
+    "drift": {
+      "z_threshold": 2.5,
+      "rationale": "If the short-term prior mean (7d) deviates from the long-term prior mean (30d) by more than 2.5 long-term std devs, the station is drifting."
+    },
+    "status_thresholds": {
+      "watch": 0.5,
+      "anomalous": 0.2,
+      "rationale": "A score below 0.2 is strongly anomalous. 0.2 to 0.5 is worth watching. Above 0.5 is normal variation."
+    },
+    "min_periods": {
+      "short_window": 3,
+      "long_window": 5,
+      "rationale": "Minimum prior observations required to compute a statistical baseline. Less than this returns INSUFFICIENT_DATA."
+    }
+  },
+  "results": {
+    "2023_baseline": {
+      "year": 2023,
+      "total": 615300,
+      "normal": 566015,
+      "watch": 34475,
+      "anomalous": 4310,
+      "insufficient_data": 10500,
+      "false_positive_rate": 0.0071263227513227514
+    },
+    "2024_validation_test": {
+      "year": 2024,
+      "total": 768600,
+      "normal": 717637,
+      "watch": 36804,
+      "anomalous": 3659,
+      "insufficient_data": 10500,
+      "false_positive_rate": 0.004826540034296267
+    }
+  }
+}

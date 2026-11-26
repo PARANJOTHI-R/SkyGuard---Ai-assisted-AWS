@@ -1,0 +1,61 @@
+{
+  "rules": {
+    "temperature": {
+      "min": -10.0,
+      "max": 60.0,
+      "unit": "C",
+      "rationale": "Tamil Nadu extreme physical limits. Lowest recorded is ~0C (Nilgiris), highest ~48C. [-10, 60] provides a safe envelope for physically possible extremes. Values outside are hardware faults, not extreme weather.",
+      "source_or_basis": "Meteorological extremes for peninsular India (IMD baseline)"
+    },
+    "pressure": {
+      "min": 870.0,
+      "max": 1085.0,
+      "unit": "hPa",
+      "rationale": "Global physical extremes for MSL pressure (Typhoon Tip ~870 hPa, extreme high ~1085 hPa). Since canonical pressure is MSL, these are safe absolute Earth bounds.",
+      "source_or_basis": "WMO World Weather / Climate Extremes Archive"
+    },
+    "humidity": {
+      "min": 0.0,
+      "max": 100.0,
+      "unit": "%",
+      "rationale": "Relative humidity definition.",
+      "source_or_basis": "Physical law"
+    },
+    "dew_point": {
+      "tolerance": 0.1,
+      "unit": "C",
+      "rationale": "Dew point physically cannot exceed ambient temperature. A 0.1C tolerance allows for floating point imprecision from Magnus formula calculations.",
+      "source_or_basis": "Thermodynamics"
+    }
+  },
+  "results": {
+    "2023_baseline": {
+      "year": 2023,
+      "total": 615300,
+      "normal": 615300,
+      "anomalous": 0,
+      "insufficient_data": 0,
+      "failure_rate": 0.0,
+      "rule_failures": {
+        "humidity_out_of_range": 0,
+        "dew_point_above_temperature": 0,
+        "pressure_implausible": 0,
+        "temperature_implausible": 0
+      }
+    },
+    "2024_validation_test": {
+      "year": 2024,
+      "total": 768600,
+      "normal": 768600,
+      "anomalous": 0,
+      "insufficient_data": 0,
+      "failure_rate": 0.0,
+      "rule_failures": {
+        "humidity_out_of_range": 0,
+        "dew_point_above_temperature": 0,
+        "pressure_implausible": 0,
+        "temperature_implausible": 0
+      }
+    }
+  }
+}

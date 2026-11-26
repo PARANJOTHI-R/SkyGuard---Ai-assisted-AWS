@@ -1,0 +1,87 @@
+{
+  "timestamp": {
+    "source_column": "time",
+    "transform": "pd.to_datetime(time)",
+    "notes": "daily resolution; no timezone conversion applied"
+  },
+  "station_id": {
+    "source_column": "latitude + longitude",
+    "transform": "TN_<lat>_<lon>  (deterministic; same lat/lon always maps to same ID)",
+    "notes": "grid-point identifier, NOT a physical AWS hardware ID"
+  },
+  "latitude": {
+    "source_column": "latitude",
+    "transform": "direct (float64)"
+  },
+  "longitude": {
+    "source_column": "longitude",
+    "transform": "direct (float64)"
+  },
+  "elevation_m": {
+    "source_column": "PRES_sfc + PRMSL_msl",
+    "transform": "44330 * (1 - (PRES_sfc / PRMSL_msl) ** 0.1903)",
+    "notes": "APPROXIMATE \u2014 hypsometric formula; NOT measured station elevation; elevation_source=inferred_from_pressure"
+  },
+  "temperature_c": {
+    "source_column": "TMP_2m",
+    "transform": "TMP_2m - 273.15",
+    "unit_in": "Kelvin",
+    "unit_out": "degrees Celsius"
+  },
+  "pressure_hpa": {
+    "source_column": "PRMSL_msl",
+    "transform": "PRMSL_msl / 100",
+    "unit_in": "Pascals",
+    "unit_out": "hPa",
+    "selection_rationale": "PRMSL_msl (mean sea-level pressure) chosen over PRES_sfc (surface pressure) because MSL pressure is the standard reference for inter-station comparison and is independent of local elevation variation. PRES_sfc is retained only for elevation inference."
+  },
+  "humidity_pct": {
+    "source_column": "RH_2m",
+    "transform": "direct \u2014 already in percent",
+    "unit_in": "%",
+    "unit_out": "%"
+  },
+  "city": {
+    "source_column": "City",
+    "transform": "direct"
+  },
+  "district": {
+    "source_column": "District",
+    "transform": "direct"
+  },
+  "source": {
+    "source_column": "generated",
+    "transform": "literal: historical_2023 or historical_2024"
+  },
+  "_excluded": {
+    "RainTomorrow": "future label \u2014 temporal leakage risk",
+    "TSOIL_L1": "all-zero in audit; unreliable",
+    "TSOIL_L2": "all-zero in audit; unreliable",
+    "CISOILM_L1": "soil moisture \u2014 not in canonical schema",
+    "CISOILM_L2": "soil moisture \u2014 not in canonical schema",
+    "State": "constant across dataset; not informative",
+    "Country": "constant across dataset; not informative",
+    "Pincode": "administrative code; not informative for anomaly detection",
+    "TMP_sfc": "2m air temperature (TMP_2m) used instead",
+    "VIS_2m": "retained as optional context only",
+    "UGRD_50m": "50m wind \u2014 not required for core detection",
+    "VGRD_50m": "50m wind \u2014 not required for core detection",
+    "CWP_sfc": "cloud water path \u2014 not in core schema",
+    "EVARSS_sfc": "evaporation \u2014 not in core schema",
+    "HCDC_atmc": "high-cloud cover \u2014 not in core schema",
+    "LSWP_sfc": "land/sea wind parameter \u2014 not in core schema",
+    "LCDC_atmc": "low-cloud cover \u2014 not in core schema",
+    "MCDC_atmc": "mid-cloud cover \u2014 not in core schema",
+    "TCDCRO_atmc": "total cloud cover \u2014 not in core schema",
+    "VLCDC_atmc": "very-low cloud cover \u2014 not in core schema"
+  },
+  "_optional_context_retained_separately": {
+    "APCP_sfc": "daily precipitation (mm)",
+    "GUST_10m": "wind gust at 10 m (m/s)",
+    "UGRD_10m": "U-component wind at 10 m (m/s)",
+    "VGRD_10m": "V-component wind at 10 m (m/s)",
+    "VIS_2m": "visibility (m)",
+    "Condition": "derived weather condition category",
+    "RainToday": "binary rain flag"
+  }
+}

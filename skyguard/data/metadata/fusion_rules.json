@@ -1,0 +1,65 @@
+{
+  "methodology": "Deterministic rules-based multi-layer combination",
+  "rules": {
+    "status_vocabulary": [
+      "NORMAL",
+      "WATCH",
+      "ANOMALOUS",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "root_cause_vocabulary": [
+      "NORMAL",
+      "PHYSICAL_IMPOSSIBILITY",
+      "STATISTICAL_DEVIATION",
+      "SPATIAL_INCONSISTENCY",
+      "MULTI_LAYER_ANOMALY",
+      "REGIONAL_WEATHER_EVENT",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "rules": {
+      "physics_priority": "Physical impossibility immediately escalates fusion status to ANOMALOUS.",
+      "multi_layer": "Corroboration between Statistical and Peer layers results in highest confidence MULTI_LAYER_ANOMALY.",
+      "regional_event": "Statistical anomaly + Peer NORMAL indicates a regional event. Status reduces to WATCH, root cause REGIONAL_WEATHER_EVENT.",
+      "spatial_inconsistency": "Statistical NORMAL + Peer ANOMALOUS indicates a highly localized fault. Status is ANOMALOUS or WATCH depending on severity.",
+      "insufficient_evidence": "If all critical layers are missing, status becomes INSUFFICIENT_EVIDENCE."
+    }
+  },
+  "results": {
+    "2023": {
+      "year": 2023,
+      "rows_processed": 615300,
+      "join_mismatches": 0,
+      "duplicate_keys": 0,
+      "status_distribution": {
+        "NORMAL": 573128,
+        "WATCH": 41977,
+        "ANOMALOUS": 195
+      },
+      "root_cause_distribution": {
+        "NORMAL": 573128,
+        "STATISTICAL_DEVIATION": 34294,
+        "REGIONAL_WEATHER_EVENT": 4296,
+        "SPATIAL_INCONSISTENCY": 3568,
+        "MULTI_LAYER_ANOMALY": 14
+      }
+    },
+    "2024": {
+      "year": 2024,
+      "rows_processed": 768600,
+      "join_mismatches": 0,
+      "duplicate_keys": 0,
+      "status_distribution": {
+        "NORMAL": 723557,
+        "WATCH": 44808,
+        "ANOMALOUS": 235
+      },
+      "root_cause_distribution": {
+        "NORMAL": 723557,
+        "STATISTICAL_DEVIATION": 36582,
+        "SPATIAL_INCONSISTENCY": 4802,
+        "REGIONAL_WEATHER_EVENT": 3646,
+        "MULTI_LAYER_ANOMALY": 13
+      }
+    }
+  }
+}
